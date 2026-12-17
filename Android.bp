@@ -6,8 +6,49 @@ soong_namespace {
     imports: [
         "vendor/oneplus/sm8150-common",
         "hardware/oplus",
+        "hardware/qcom-caf/sm8150",
         "vendor/qcom/opensource/display",
     ],
+}
+
+cc_prebuilt_library_shared {
+    name: "audio.primary.msmnile",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/hw/audio.primary.msmnile.so",
+            ],
+            shared_libs: [
+                "android.hardware.sensors@1.0",
+                "android.hardware.power@1.2",
+                "libaudioroute-v34",
+                "libaudioutils",
+                "libbase",
+                "libbinder_ndk",
+                "libcutils",
+                "libexpat",
+                "libhidlbase",
+                "liblog",
+                "libprocessgroup",
+                "libtinyalsa",
+                "libtinycompress",
+                "libutils",
+                "libaudioEngineerTest",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "32",
+    relative_install_path: "hw",
+    prefer: true,
+    soc_specific: true,
 }
 
 cc_prebuilt_library_shared {
@@ -94,52 +135,6 @@ cc_prebuilt_library_shared {
     relative_install_path: "hw",
     prefer: true,
     soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "audio.primary.msmnile_odm",
-    stem: "audio.primary.msmnile",
-    owner: "oneplus",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/odm/lib/hw/audio.primary.msmnile.so",
-            ],
-            shared_libs: [
-                "libbase",
-                "liblog",
-                "libcutils",
-                "libtinyalsa",
-                "libtinycompress",
-                "libaudioroute-v34",
-                "libaudioutils",
-                "libexpat",
-                "libhidlbase",
-                "libprocessgroup",
-                "libutils",
-                "libaudio_log_utils",
-                "vendor.qti.hardware.audiohalext@1.0",
-                "android.hardware.sensors@1.0",
-                "libhardware",
-                "libhardware_legacy",
-                "libhidltransport",
-                "libhwbinder",
-                "libaudioEngineerTest",
-                "android.hardware.power@1.2",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "32",
-    relative_install_path: "hw",
-    prefer: true,
-    device_specific: true,
 }
 
 cc_prebuilt_library_shared {
